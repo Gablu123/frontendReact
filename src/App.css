@@ -6,10 +6,10 @@
   --glass: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.06);
 
-  --accent-primary: #2563eb;     /* deep blue */
+  --accent-primary: #2563eb; /* deep blue */
   --accent-primary-deep: #1d4ed8;
 
-  --accent-secondary: #14b8a6;   /* teal (very premium combo) */
+  --accent-secondary: #14b8a6; /* teal (very premium combo) */
 
   --text-main: #e5e7eb;
   --text-dim: #9ca3af;
@@ -33,7 +33,7 @@ body {
   background: radial-gradient(circle at top right, #1a1c2e, #0f111a);
   color: var(--text-main);
   overflow: hidden;
-  height: 100vh;
+  height: 100dvh;
 }
 
 /* ================= LAYOUT ================= */
@@ -150,9 +150,18 @@ body {
   z-index: 1000;
 }
 
-.sidebar-top { padding: 20px; }
-.st-logo-small { font-size: 1.2rem; margin-bottom: 5px; }
-.st-user-info { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 10px; }
+.sidebar-top {
+  padding: 20px;
+}
+.st-logo-small {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+.st-user-info {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
 
 .st-btn-logout {
   padding: 5px 10px;
@@ -201,7 +210,9 @@ body {
   transition: var(--transition);
 }
 
-.st-nav-item:hover { background: var(--glass); }
+.st-nav-item:hover {
+  background: var(--glass);
+}
 .st-nav-item.active {
   background: rgba(124, 77, 255, 0.15);
   color: var(--accent-secondary);
@@ -227,7 +238,10 @@ body {
   justify-content: space-between;
 }
 
-.st-chat-header h1 { font-size: 1.1rem; font-weight: 600; }
+.st-chat-header h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
 
 .st-badge {
   background: rgba(0, 229, 255, 0.1);
@@ -241,7 +255,9 @@ body {
 .st-messages-area {
   flex: 1;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* ✅ smooth mobile scroll */
   padding: 20px 7%;
+  padding-bottom: 80px; /* ✅ space for input */
 }
 
 .st-message-row {
@@ -251,7 +267,9 @@ body {
   width: 100%;
 }
 
-.st-message-row.user { justify-content: flex-end; }
+.st-message-row.user {
+  justify-content: flex-end;
+}
 
 .st-avatar {
   width: 35px;
@@ -263,8 +281,12 @@ body {
   flex-shrink: 0;
 }
 
-.st-avatar.user { background: var(--accent-primary); }
-.st-avatar.assistant { background: #2a2d3e; }
+.st-avatar.user {
+  background: var(--accent-primary);
+}
+.st-avatar.assistant {
+  background: #2a2d3e;
+}
 
 .st-message-bubble {
   max-width: 700px;
@@ -326,7 +348,10 @@ body {
   transition: var(--transition);
 }
 
-.st-send-btn:hover { transform: scale(1.1); background: var(--accent-secondary); }
+.st-send-btn:hover {
+  transform: scale(1.1);
+  background: var(--accent-secondary);
+}
 
 /* ================= MOBILE RESPONSIVENESS ================= */
 .mobile-toggle {
@@ -361,7 +386,6 @@ body {
   z-index: 999;
 }
 
-
 /* ================= CODE BLOCK ================= */
 
 .code-block {
@@ -373,7 +397,7 @@ body {
   font-size: 0.9rem;
   line-height: 1.5;
   margin-top: 10px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .code-block code {
@@ -382,7 +406,7 @@ body {
 }
 
 .inline-code {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   padding: 2px 6px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -390,9 +414,18 @@ body {
 }
 
 @media (max-width: 768px) {
-  .mobile-toggle { display: block; }
-  
-  .sidebar-overlay { display: block; }
+  .st-app-container {
+    display: flex;
+    height: 100dvh; /* ✅ mobile viewport fix */
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
 
   .st-sidebar {
     position: absolute;
@@ -415,17 +448,34 @@ body {
     padding-left: 15px; /* Offset for hamburger */
   }
 
-  .st-chat-header h1 { font-size: 0.95rem; }
-  .st-badge { display: none; }
+  .st-chat-header h1 {
+    font-size: 0.95rem;
+  }
+  .st-badge {
+    display: none;
+  }
 
-  .st-message-bubble { max-width: 85%; }
-  
-  .st-messages-area { padding: 20px 15px; }
+  .st-message-bubble {
+    max-width: 85%;
+  }
 
-  .st-input-container { padding: 10px 15px; }
+  .st-messages-area {
+    padding: 20px 15px;
+  }
+
+  .st-input-container {
+    padding: 10px 15px;
+  }
 }
 
 /* ================= SCROLLBARS ================= */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
