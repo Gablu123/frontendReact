@@ -234,7 +234,31 @@ function App() {
           {chats[currentChat]?.messages.map((msg, i) => (
             <div key={i} className={`st-message-row ${msg.role}`}>
               <div className={`st-avatar ${msg.role}`}>
-                {msg.role === "user" ? "👤" : "🤖"}
+                {msg.role === "user" ? (
+                  <svg width="18" height="18" fill="white" viewBox="0 0 24 24">
+                    <path d="M12 12c2.7 0 4.5-2.2 4.5-5S14.7 2 12 2 7.5 4.2 7.5 7s1.8 5 4.5 5zm0 2c-3 0-9 1.5-9 4.5V22h18v-3.5C21 15.5 15 14 12 14z" />
+                  </svg>
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect
+                      x="4"
+                      y="4"
+                      width="16"
+                      height="16"
+                      rx="4"
+                      stroke="white"
+                      strokeWidth="1.5"
+                    />
+                    <circle cx="9" cy="10" r="1" fill="white" />
+                    <circle cx="15" cy="10" r="1" fill="white" />
+                    <path
+                      d="M9 14h6"
+                      stroke="white"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                )}
               </div>
               <div className="st-message-bubble">
                 <ReactMarkdown
